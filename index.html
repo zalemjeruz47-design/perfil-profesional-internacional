@@ -1,41 +1,494 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mauricio Zapata Montoya | Software Development, Technology Architecture, Automation, AI</title>
-<meta name="description" content="Professional profile: Software Development, Technology Architecture, Automation and Artificial Intelligence. Honduras, international remote work.">
-<meta property="og:title" content="Mauricio Zapata Montoya — International Professional Profile">
-<meta property="og:description" content="Software Development | Technology Architecture | Automation | Artificial Intelligence">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#03050b">
+<title>Mauricio Zapata Montoya | Cinematic Portfolio</title>
+<meta name="description" content="Perfil profesional internacional: desarrollo de software, arquitectura tecnológica, automatización e inteligencia artificial.">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#01040a;color:#fff;font-family:Arial,Helvetica,sans-serif}
-header{position:fixed;top:0;left:0;right:0;height:54px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(1,8,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid #c9a45c55}
-.logo{font-weight:800;letter-spacing:2px}.logo span{color:#38bdf8}nav a{color:#dbeafe;text-decoration:none;margin:0 10px;font-size:14px}
-.lang button,.btn{background:linear-gradient(135deg,#0077ff,#00c2ff);color:#fff;border:1px solid #c9a45c;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
-.hero{min-height:100vh;display:flex;align-items:center;padding:90px 7vw 60px;background:radial-gradient(circle at 75% 40%,#0077ff55,transparent 35%),radial-gradient(circle at 20% 80%,#c9a45c33,transparent 30%),linear-gradient(120deg,#01040a,#031a38 60%,#01040a)}
-.kicker{color:#c9a45c;letter-spacing:4px;font-weight:700}h1{font-size:clamp(42px,8vw,96px);line-height:.95;margin:14px 0;text-transform:uppercase}h1 span{color:#38bdf8;text-shadow:0 0 28px #0077ff}
-.title{font-size:clamp(17px,2.6vw,28px);color:#bfdbfe;line-height:1.4;max-width:900px}.desc{color:#e5e7eb;font-size:18px;line-height:1.7;max-width:760px}
-section{padding:70px 7vw;scroll-margin-top:54px}h2{font-size:clamp(30px,5vw,54px);margin:0 0 24px;text-transform:uppercase}h2 span{color:#38bdf8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{background:linear-gradient(160deg,#071a33,#020814);border:1px solid #1d4ed866;border-top:2px solid #c9a45c;border-radius:18px;padding:24px;font-size:18px;box-shadow:0 18px 40px #0008}
-.project{margin:18px 0}.tag{color:#c9a45c;font-weight:700;letter-spacing:2px;font-size:12px}p{line-height:1.7;color:#dbeafe}footer{padding:36px 7vw;border-top:1px solid #c9a45c55;color:#93c5fd}
-@media(max-width:760px){nav{display:none}h1{font-size:52px}}
-</style></head><body>
-<header><div class="logo">MAURICIO <span>ZAPATA</span></div><nav id="nav"></nav><div class="lang"><button onclick="setLang('es')">ES</button> <button onclick="setLang('en')">EN</button></div></header>
-<main id="app"></main><footer>© Mauricio Zapata Montoya · Honduras · International Remote Work</footer>
+:root{
+ --bg:#03050b;--panel:#081326;--blue:#1265ff;--cyan:#38dfff;
+ --gold:#d6b36a;--white:#f5f7ff;--muted:#aab7d0;
+ --line:rgba(255,255,255,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.noise{
+ position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.09;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+.container{width:min(1180px,90%);margin:auto}
+header{
+ position:fixed;z-index:30;top:0;left:0;width:100%;
+ background:rgba(3,5,11,.78);backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-weight:900;letter-spacing:2px;font-size:19px;white-space:nowrap}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:22px}
+nav a{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#c7d3e8;transition:.3s}
+nav a:hover{color:var(--cyan)}
+.lang{display:flex;gap:6px}
+.lang button{
+ background:transparent;border:1px solid var(--line);color:white;
+ padding:8px 12px;border-radius:20px;font-size:11px;cursor:pointer
+}
+.lang button.active{background:var(--blue);border-color:var(--cyan)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px}
+.hero{
+ min-height:100svh;position:relative;display:flex;align-items:center;
+ overflow:hidden;isolation:isolate;
+ background:
+ radial-gradient(ellipse at 75% 42%,rgba(18,101,255,.28),transparent 42%),
+ radial-gradient(ellipse at 15% 80%,rgba(214,179,106,.12),transparent 35%),
+ linear-gradient(115deg,#03050b,#07152c 55%,#03050b);
+}
+.hero:after{
+ content:"";position:absolute;inset:0;z-index:-1;opacity:.27;
+ background-image:linear-gradient(rgba(56,223,255,.12) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(56,223,255,.12) 1px,transparent 1px);
+ background-size:55px 55px;
+ mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);
+ transform:perspective(650px) rotateX(58deg) scale(1.8) translateY(25%);
+ transform-origin:bottom;
+ animation:grid 18s linear infinite;
+}
+@keyframes grid{to{background-position:0 110px}}
+.hero-content{padding:125px 0 105px;position:relative;z-index:2}
+.kicker,.eyebrow{
+ color:var(--gold);font-size:10px;font-weight:bold;
+ letter-spacing:4px;text-transform:uppercase
+}
+.kicker{display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";height:1px;width:38px;background:var(--gold)}
+h1{
+ font-size:clamp(58px,12vw,142px);line-height:.82;
+ letter-spacing:-.055em;text-transform:uppercase;
+ margin:28px 0;font-weight:900;overflow-wrap:anywhere;
+}
+h1 span{
+ color:transparent;-webkit-text-stroke:1.5px var(--cyan);
+ text-shadow:0 0 40px rgba(18,101,255,.35);
+}
+.hero-title{font-size:clamp(14px,2vw,22px);line-height:1.7;color:#bcd5ff;max-width:850px}
+.hero-desc{font-size:15px;line-height:1.9;color:#d0d9eb;max-width:700px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:14px 21px;border-radius:3px;font-size:10px;
+ font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;
+ border:1px solid rgba(56,223,255,.65);transition:.3s;
+}
+.btn.primary{background:linear-gradient(110deg,#0753e8,#168cff);box-shadow:0 0 30px #1265ff55}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 32px #1265ff88}
+.btn.secondary{border-color:rgba(214,179,106,.6);color:var(--gold)}
+.orbit{
+ position:absolute;width:min(42vw,470px);aspect-ratio:1;
+ right:5%;top:24%;border-radius:50%;
+ border:1px solid rgba(56,223,255,.2);
+ box-shadow:0 0 90px #1265ff22,inset 0 0 80px #1265ff18;
+ animation:orbit 18s linear infinite;z-index:-1;
+}
+.orbit:before,.orbit:after{
+ content:"";position:absolute;inset:12%;border-radius:50%;
+ border:1px solid rgba(214,179,106,.38);transform:rotateX(65deg);
+}
+.orbit:after{inset:25%;border-color:#38dfff66;transform:rotateY(65deg)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.hero-foot{
+ position:absolute;bottom:25px;left:5%;right:5%;
+ display:flex;justify-content:space-between;gap:15px;
+ color:#8795ae;font-size:9px;letter-spacing:1.5px;text-transform:uppercase
+}
+section{padding:105px 0;scroll-margin-top:75px;position:relative}
+.section-dark{background:linear-gradient(180deg,#050914,#080e1c)}
+.section-title{
+ font-size:clamp(42px,7vw,82px);line-height:.9;
+ text-transform:uppercase;letter-spacing:-2px;margin:17px 0 24px;
+}
+.section-title span{color:var(--cyan)}
+.intro{max-width:720px;color:var(--muted);font-size:14px;line-height:1.9}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.identity{
+ min-height:380px;display:grid;place-items:center;position:relative;
+ overflow:hidden;border:1px solid var(--line);
+ background:radial-gradient(circle,#1265ff44,transparent 55%),#071226;
+}
+.identity:before{content:"";position:absolute;inset:22px;border:1px solid #38dfff44}
+.identity-mark{
+ font-size:clamp(110px,19vw,190px);font-weight:900;
+ letter-spacing:-12px;text-shadow:0 0 60px #1265ff99;
+}
+.identity-mark span{color:var(--gold)}
+.identity small{position:absolute;bottom:38px;right:35px;color:var(--gold);letter-spacing:3px;font-size:9px}
+.copy p{color:var(--muted);line-height:1.95;font-size:14px}
+.fact{display:flex;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid var(--line);font-size:11px}
+.fact span:first-child{color:#8594ae}
+.fact span:last-child{text-align:right;color:#edf3ff}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:40px}
+.card{
+ background:linear-gradient(145deg,#0d1b35dd,#050a14);
+ border:1px solid var(--line);padding:25px;position:relative;
+ overflow:hidden;transition:transform .4s,border-color .4s,box-shadow .4s;
+}
+.card:before{
+ content:"";position:absolute;top:0;left:-120%;height:1px;width:100%;
+ background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+ transition:left .7s;
+}
+.card:hover:before{left:120%}
+.card:hover{transform:translateY(-8px);border-color:#38dfff88;box-shadow:0 20px 50px #0008}
+.card-number{color:var(--gold);font-size:10px;letter-spacing:2px}
+.card h3{font-size:21px;text-transform:uppercase;margin:20px 0 10px}
+.card p{font-size:12px;color:var(--muted);line-height:1.8}
+.project{
+ display:grid;grid-template-columns:1fr 1fr;margin-top:35px;
+ border:1px solid var(--line);background:#070d19;overflow:hidden;
+}
+.project-visual{
+ min-height:310px;display:grid;place-items:center;position:relative;
+ background:radial-gradient(circle,#1265ff66,transparent 55%),linear-gradient(140deg,#0d1b38,#050812);
+ overflow:hidden;
+}
+.project-visual.gold{
+ background:radial-gradient(circle,#d6b36a33,transparent 55%),linear-gradient(140deg,#171628,#080912);
+}
+.project-visual:before{
+ content:"";position:absolute;width:210px;aspect-ratio:1;border-radius:50%;
+ border:1px solid #38dfff88;box-shadow:0 0 70px #1265ff55,inset 0 0 50px #1265ff22;
+ animation:orbit 22s linear infinite;
+}
+.project-visual.gold:before{border-color:#d6b36a99}
+.project-visual strong{font-size:clamp(40px,7vw,75px);z-index:1;letter-spacing:3px}
+.project-info{padding:42px}
+.project-info h3{font-size:clamp(28px,4vw,43px);line-height:.95;text-transform:uppercase}
+.project-info p{color:var(--muted);font-size:13px;line-height:1.9}
+.status{display:inline-block;margin-top:12px;color:var(--gold);border:1px solid #d6b36a77;padding:8px 11px;font-size:9px;letter-spacing:1.5px}
+.method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:38px}
+.step{background:#07101f;padding:23px;min-height:135px}
+.step b{font-size:29px;color:var(--cyan)}
+.step h3{font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.step p{font-size:11px;color:var(--muted);line-height:1.7}
+.global{text-align:center;background:radial-gradient(ellipse at center,#102957,#050914 65%)}
+.global-word{
+ font-size:clamp(54px,11vw,120px);font-weight:900;
+ color:transparent;-webkit-text-stroke:1px #dbeaff;
+ margin:35px 0;text-shadow:0 0 45px #1265ff44;
+}
+.tags{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tags span{padding:12px 15px;border:1px solid var(--line);font-size:10px;letter-spacing:1px;color:#c9d7ee}
+.contact{text-align:center;background:linear-gradient(135deg,#07152c,#03050b)}
+.contact .intro{margin:0 auto}
+.contact h2{font-size:clamp(48px,10vw,110px);line-height:.85;text-transform:uppercase}
+.contact h2 span{color:var(--gold)}
+footer{padding:25px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);color:#8795ae;font-size:9px;letter-spacing:1px}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.delay1{transition-delay:.15s}.delay2{transition-delay:.3s}
+@media(max-width:850px){
+ nav{display:none;position:absolute;top:72px;left:0;width:100%;padding:22px;background:#050a14;flex-direction:column}
+ nav.open{display:flex}.menu{display:block}
+ .orbit{right:-20%;top:28%;width:65vw;opacity:.55}
+ .about-grid{grid-template-columns:1fr}
+ .project{grid-template-columns:1fr}
+ .project-visual{min-height:230px}
+ .skills-grid{grid-template-columns:repeat(2,1fr)}
+ .method-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+ .container{width:90%}
+ .nav{height:64px}.logo{font-size:15px}
+ nav{top:64px}
+ .hero-content{padding-top:115px}
+ h1{font-size:clamp(49px,15vw,76px);letter-spacing:-.045em}
+ .hero-title{font-size:14px}
+ .hero-desc{font-size:13px}
+ .hero-foot{font-size:8px;bottom:14px}
+ .hero-foot span:last-child{display:none}
+ section{padding:75px 0}
+ .skills-grid{grid-template-columns:1fr}
+ .identity{min-height:270px}
+ .project-info{padding:27px}
+ .fact{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+@media print{
+ header,#particles,.noise,.orbit,.hero-foot{display:none!important}
+ body,.hero,section,footer{background:white!important;color:#111!important}
+ .hero{min-height:auto}.hero-content{padding:30px 0}
+ .reveal{opacity:1;transform:none}
+ .intro,.copy p,.card p,.project-info p{color:#333}
+ .card,.project,.step{break-inside:avoid;background:#f4f4f4}
+}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="noise"></div>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="#inicio">MAURICIO <span>ZAPATA</span></a>
+  <nav id="nav"></nav>
+  <div class="lang">
+   <button id="esBtn" class="active" onclick="setLang('es')">ES</button>
+   <button id="enBtn" onclick="setLang('en')">EN</button>
+  </div>
+  <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
+ </div>
+</header>
+
+<main id="app"></main>
+<footer>
+ <span>MAURICIO ZAPATA MONTOYA</span>
+ <span>HONDURAS · INTERNATIONAL REMOTE WORK</span>
+ <span>© <span id="year"></span></span>
+</footer>
+
 <script>
-const skills=["Go","Python","HTML","CSS","JavaScript","Linux / Termux","Backend","Software Architecture","Automation","Systems Integration","Documentation & Testing","Defensive Cybersecurity"];
+const skills=[
+ ["Go","Desarrollo y lógica de aplicaciones."],
+ ["Python","Programación y automatización."],
+ ["HTML / CSS","Estructura e interfaces web."],
+ ["JavaScript","Interactividad y lógica frontend."],
+ ["Linux / Termux","Entornos de desarrollo y terminal."],
+ ["Backend","Estructura y servicios de aplicaciones."],
+ ["Software Architecture","Diseño y organización de sistemas."],
+ ["Automation","Diseño de procesos automatizados."],
+ ["Systems Integration","Integración progresiva de componentes."],
+ ["Documentation & Testing","Documentación y validación técnica."],
+ ["Defensive Cybersecurity","Enfoque en protección y evaluación autorizada."],
+ ["Technical Research","Análisis e investigación tecnológica."]
+];
 const T={
-es:{nav:["Inicio","Perfil","Competencias","Proyectos","Experiencia","Idiomas","Contacto"],k:"PERFIL PROFESIONAL INTERNACIONAL",desc:"Profesional enfocado en el diseño, desarrollo y evaluación de soluciones tecnológicas, sistemas digitales, automatización y arquitectura de software.",cv:"⬇ Descargar CV",cvf:"CV_Mauricio_Zapata_ES.pdf",profile:"Perfil profesional",profileT:"Ubicación: Honduras. Modalidad de interés: trabajo remoto internacional, con interés en colaboración con empresas europeas e internacionales.",skills:"Competencias técnicas",projects:"Proyectos tecnológicos",tag:"DESARROLLO PROPIO EN EVOLUCIÓN",p1:"Proyecto de desarrollo conceptual de una plataforma de protección y supervisión de eventos de seguridad.",p2:"Iniciativa empresarial orientada al desarrollo y aplicación de soluciones de inteligencia artificial y tecnología para empresas.",note:"Proyectos en evolución; no se afirma despliegue comercial ni operación en producción.",exp:"Experiencia y formación",expT:"Enfoque en desarrollo de proyectos tecnológicos propios, arquitectura de software, automatización y seguridad defensiva, con aprendizaje y evolución continua.",lang:"Idiomas",langT:"Español: idioma principal · Inglés: C1",contact:"Contacto profesional"},
-en:{nav:["Home","Profile","Skills","Projects","Experience","Languages","Contact"],k:"INTERNATIONAL PROFESSIONAL PROFILE",desc:"Professional focused on the design, development and evaluation of technological solutions, digital systems, automation and software architecture.",cv:"⬇ Download CV",cvf:"CV_Mauricio_Zapata_EN.pdf",profile:"Professional profile",profileT:"Location: Honduras. Interest: international remote work, with interest in collaborating with European and international companies.",skills:"Technical skills",projects:"Technology projects",tag:"OWN DEVELOPMENT IN EVOLUTION",p1:"Conceptual development project for a security event protection and supervision platform.",p2:"Business initiative focused on developing and applying artificial intelligence and technology solutions for companies.",note:"Projects in evolution; no commercial deployment or production operation is claimed.",exp:"Experience and training",expT:"Focus on developing own technology projects, software architecture, automation and defensive security, with continuous learning and evolution.",lang:"Languages",langT:"Spanish: main language · English: C1",contact:"Professional contact"}};
-function setLang(l){const t=T[l];document.documentElement.lang=l;
-document.getElementById('nav').innerHTML=t.nav.map((n,i)=>`<a href="#s${i}">${n}</a>`).join('');
-document.getElementById('app').innerHTML=`
-<div class="hero" id="s0"><div><div class="kicker">${t.k}</div><h1>Mauricio<br><span>Zapata</span><br>Montoya</h1>
-<div class="title">Software Development | Technology Architecture | Automation | Artificial Intelligence</div><p class="desc">${t.desc}</p>
-<p><a class="btn" href="${t.cvf}" download>${t.cv}</a> <a class="btn" href="https://github.com/zalemjeruz47-design" target="_blank" rel="noopener">GitHub</a></p></div></div>
-<section id="s1"><h2>${t.profile}</h2><p>${t.profileT}</p></section>
-<section id="s2"><h2>${t.skills}</h2><div class="grid">${skills.map(s=>`<div class="card">${s}</div>`).join('')}</div></section>
-<section id="s3"><h2>${t.projects}</h2>
-<div class="card project"><div class="tag">${t.tag}</div><h3>TRINITY BANK SHIELD</h3><p>${t.p1}</p></div>
-<div class="card project"><div class="tag">${t.tag}</div><h3>TRINITY AI BUSINESS GROUP</h3><p>${t.p2}</p></div><p><i>${t.note}</i></p></section>
-<section id="s4"><h2>${t.exp}</h2><p>${t.expT}</p></section>
-<section id="s5"><h2>${t.lang}</h2><p>${t.langT}</p></section>
-<section id="s6"><h2>${t.contact}</h2><p><a class="btn" href="https://github.com/zalemjeruz47-design" target="_blank" rel="noopener">github.com/zalemjeruz47-design</a></p></section>`;}
-setLang('es');
-</script></body></html>
+es:{
+nav:["Inicio","Perfil","Competencias","Proyectos","Metodología","Global","Contacto"],
+k:"PERFIL PROFESIONAL INTERNACIONAL",
+desc:"Profesional enfocado en el diseño, desarrollo y evaluación de soluciones tecnológicas, sistemas digitales, automatización y arquitectura de software.",
+title:"DESARROLLO DE SOFTWARE | ARQUITECTURA TECNOLÓGICA | AUTOMATIZACIÓN | INTELIGENCIA ARTIFICIAL",
+cv:"DESCARGAR CV",profile:"Perfil profesional",
+profileT:"Ubicación: Honduras. Modalidad de interés: trabajo remoto internacional, con interés en colaboración con empresas europeas e internacionales.",
+skills:"Competencias técnicas",projects:"Proyectos tecnológicos",
+tag:"DESARROLLO PROPIO EN EVOLUCIÓN",
+p1:"Proyecto de desarrollo conceptual de una plataforma de protección y supervisión de eventos de seguridad.",
+p2:"Iniciativa empresarial orientada al desarrollo y aplicación de soluciones de inteligencia artificial y tecnología para empresas.",
+note:"Proyectos en evolución; no se afirma despliegue comercial ni operación en producción.",
+method:"Metodología de ingeniería",
+methodT:"Proceso de trabajo basado en inspección, respaldo, diseño, desarrollo, pruebas, validación, documentación y control de versiones.",
+global:"PENSAMIENTO GLOBAL.",
+globalT:"Interés en colaborar remotamente con equipos y organizaciones internacionales en proyectos tecnológicos.",
+contact:"CONSTRUYAMOS LO QUE SIGUE.",
+contactT:"Contacto profesional y oportunidades de colaboración tecnológica.",
+experience:"Experiencia y formación",
+experienceT:"Enfoque en desarrollo de proyectos tecnológicos propios, arquitectura de software, automatización y seguridad defensiva, con aprendizaje y evolución continua.",
+languages:"Idiomas",
+languagesT:"Español: idioma principal · Inglés: C1",
+github:"VISITAR GITHUB"
+},
+en:{
+nav:["Home","Profile","Skills","Projects","Method","Global","Contact"],
+k:"INTERNATIONAL PROFESSIONAL PROFILE",
+desc:"Professional focused on the design, development and evaluation of technological solutions, digital systems, automation and software architecture.",
+title:"SOFTWARE DEVELOPMENT | TECHNOLOGY ARCHITECTURE | AUTOMATION | ARTIFICIAL INTELLIGENCE",
+cv:"DOWNLOAD CV",profile:"Professional profile",
+profileT:"Location: Honduras. Interest: international remote work and collaboration with European and international companies.",
+skills:"Technical skills",projects:"Technology projects",
+tag:"OWN DEVELOPMENT IN PROGRESS",
+p1:"Conceptual development project for a security event protection and supervision platform.",
+p2:"Business initiative focused on developing and applying artificial intelligence and technology solutions for companies.",
+note:"Projects in progress; no commercial deployment or production operation is claimed.",
+method:"Engineering methodology",
+methodT:"Workflow based on inspection, backup, design, development, testing, validation, documentation and version control.",
+global:"THINK GLOBALLY.",
+globalT:"Interested in remote collaboration with international teams and organizations on technology projects.",
+contact:"LET'S BUILD WHAT'S NEXT.",
+contactT:"Professional contact and technology collaboration opportunities.",
+experience:"Experience and training",
+experienceT:"Focus on developing own technology projects, software architecture, automation and defensive security, with continuous learning and evolution.",
+languages:"Languages",
+languagesT:"Spanish: primary language · English: C1",
+github:"VISIT GITHUB"
+}
+};
+
+function setLang(lang){
+ const t=T[lang];
+ document.documentElement.lang=lang;
+ document.getElementById("esBtn").classList.toggle("active",lang==="es");
+ document.getElementById("enBtn").classList.toggle("active",lang==="en");
+ document.getElementById("nav").innerHTML=t.nav.map((n,i)=>`<a href="#s${i}">${n}</a>`).join("");
+ document.getElementById("app").innerHTML=`
+ <section class="hero" id="inicio">
+  <div class="orbit"></div>
+  <div class="container hero-content">
+   <div class="kicker">${t.k}</div>
+   <h1>MAURICIO<br><span>ZAPATA</span><br>MONTOYA.</h1>
+   <div class="hero-title">${t.title}</div>
+   <p class="hero-desc">${t.desc}</p>
+   <div class="actions">
+    <a class="btn primary" href="${lang==="es"?"CV_Mauricio_Zapata_ES.pdf":"CV_Mauricio_Zapata_EN.pdf"}" download>${t.cv}</a>
+    <a class="btn secondary" href="https://github.com/zalemjeruz47-design" target="_blank" rel="noopener">GitHub</a>
+   </div>
+  </div>
+  <div class="hero-foot"><span>TECHNOLOGY · ENGINEERING · INNOVATION</span><span>HONDURAS · REMOTE INTERNATIONAL</span></div>
+ </section>
+
+ <section class="section-dark" id="s1">
+  <div class="container about-grid">
+   <div class="identity reveal"><div class="identity-mark">M<span>.</span>Z</div><small>ENGINEERING / SYSTEMS</small></div>
+   <div class="copy reveal">
+    <div class="eyebrow">01 / PROFILE</div>
+    <h2 class="section-title">${t.profile}<br><span>IDENTITY.</span></h2>
+    <p>${t.profileT}</p>
+    <div class="fact"><span>Áreas / Areas</span><span>Software · IA · Automation</span></div>
+    <div class="fact"><span>Technologies</span><span>Go · Python · JavaScript</span></div>
+    <div class="fact"><span>Environment</span><span>Linux · Termux · Web</span></div>
+    <div class="fact"><span>Location</span><span>Honduras</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="s2">
+  <div class="container">
+   <div class="eyebrow reveal">02 / TECHNICAL CAPABILITIES</div>
+   <h2 class="section-title reveal">${t.skills}<br><span>ENGINEERING.</span></h2>
+   <p class="intro reveal">${t.desc}</p>
+   <div class="skills-grid">${skills.map((s,i)=>`
+    <article class="card reveal">
+     <div class="card-number">0${i+1} / CAPABILITY</div>
+     <h3>${s[0]}</h3><p>${s[1]}</p>
+    </article>`).join("")}
+   </div>
+  </div>
+ </section>
+
+ <section class="section-dark" id="s3">
+  <div class="container">
+   <div class="eyebrow reveal">03 / SELECTED INITIATIVES</div>
+   <h2 class="section-title reveal">${t.projects}<br><span>VISION INTO SYSTEMS.</span></h2>
+   <article class="project reveal">
+    <div class="project-visual"><strong>TBS</strong></div>
+    <div class="project-info">
+     <div class="eyebrow">${t.tag}</div>
+     <h3>TRINITY BANK <span class="blue">SHIELD.</span></h3>
+     <p>${t.p1}</p><p>${t.note}</p>
+     <span class="status">CONCEPTO / DESARROLLO DEMO</span>
+    </div>
+   </article>
+   <article class="project reveal">
+    <div class="project-visual gold"><strong>TRINITY AI</strong></div>
+    <div class="project-info">
+     <div class="eyebrow">${t.tag}</div>
+     <h3>TRINITY AI <span class="gold">BUSINESS GROUP.</span></h3>
+     <p>${t.p2}</p>
+     <span class="status">INICIATIVA / DESARROLLO ESTRATÉGICO</span>
+    </div>
+   </article>
+  </div>
+ </section>
+
+ <section id="s4">
+  <div class="container">
+   <div class="eyebrow reveal">04 / ENGINEERING PROCESS</div>
+   <h2 class="section-title reveal">${t.method}<br><span>DISCIPLINE.</span></h2>
+   <p class="intro reveal">${t.methodT}</p>
+   <div class="method-grid">
+    ${["INSPECCIÓN","RESPALDO","DISEÑO","DESARROLLO","PRUEBAS","VALIDACIÓN","DOCUMENTACIÓN","VERSIONES"].map((v,i)=>`
+     <div class="step reveal"><b>0${i+1}</b><h3>${v}</h3><p>${t.methodT}</p></div>`).join("")}
+   </div>
+   <div class="copy reveal" style="margin-top:45px">
+    <h3>${t.experience}</h3><p>${t.experienceT}</p>
+    <h3>${t.languages}</h3><p>${t.languagesT}</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="global" id="s5">
+  <div class="container reveal">
+   <div class="eyebrow">05 / GLOBAL PERSPECTIVE</div>
+   <div class="global-word">${t.global}</div>
+   <p class="intro" style="margin:auto">${t.globalT}</p>
+   <div class="tags"><span>HONDURAS</span><span>REMOTE COLLABORATION</span><span>SOFTWARE</span><span>ARTIFICIAL INTELLIGENCE</span></div>
+  </div>
+ </section>
+
+ <section class="contact" id="s6">
+  <div class="container reveal">
+   <div class="eyebrow">06 / CONTACT</div>
+   <h2>${t.contact.split(" ").slice(0,2).join(" ")}<br><span>${t.contact.split(" ").slice(2).join(" ")}</span></h2>
+   <p class="intro">${t.contactT}</p>
+   <div class="actions" style="justify-content:center">
+    <a class="btn primary" href="https://github.com/zalemjeruz47-design" target="_blank" rel="noopener">${t.github}</a>
+   </div>
+  </div>
+ </section>`;
+ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+ document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
+}
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("show");observer.unobserve(entry.target)}
+ });
+},{threshold:.12});
+
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
+document.getElementById("year").textContent=new Date().getFullYear();
+setLang("es");
+
+/* Cinematic particle field */
+(()=>{
+ const canvas=document.getElementById("particles"),ctx=canvas.getContext("2d");
+ let w,h,dots=[];
+ function resize(){
+  w=canvas.width=innerWidth;h=canvas.height=innerHeight;
+  const count=Math.min(100,Math.floor(w*h/11000));
+  dots=Array.from({length:count},()=>({
+   x:Math.random()*w,y:Math.random()*h,
+   r:Math.random()*1.5+.3,
+   vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
+   a:Math.random()*.55+.15
+  }));
+ }
+ function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(let i=0;i<dots.length;i++){
+   const p=dots[i];p.x+=p.vx;p.y+=p.vy;
+   if(p.x<0||p.x>w)p.vx*=-1;
+   if(p.y<0||p.y>h)p.vy*=-1;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+   ctx.fillStyle=`rgba(90,190,255,${p.a})`;ctx.fill();
+   for(let j=i+1;j<dots.length;j++){
+    const q=dots[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);
+    if(dist<105){
+     ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+     ctx.strokeStyle=`rgba(55,145,255,${.10*(1-dist/105)})`;
+     ctx.stroke();
+    }
+   }
+  }
+  requestAnimationFrame(draw);
+ }
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  resize();addEventListener("resize",resize);draw();
+ }
+})();
+</script>
+
+<div class="visit-counter" style="display:flex;justify-content:center;align-items:center;padding:28px 16px 36px;">
+ <img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fzalemjeruz47-design.github.io%2Fperfil-profesional-internacional%2F&label=VISITAS&icon=github&color=%2320c997&message=&style=flat&tz=UTC" alt="Contador de visitas" loading="lazy">
+</div>
+
+</body>
+</html>
